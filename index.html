@@ -124,6 +124,12 @@
   .contact-avail { display: inline-flex; align-items: center; gap: 0.5rem; background: rgba(0,229,160,0.08); border: 1px solid rgba(0,229,160,0.2); color: var(--accent); padding: 0.6rem 1.5rem; border-radius: 20px; font-size: 0.72rem; letter-spacing: 0.1em; text-transform: uppercase; }
   .avail-dot { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; animation: pulse 2s infinite; }
 
+  /* CHANGE 3: availability pills */
+  .avail-pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin-top: 1.5rem; }
+  .avail-pill { display: inline-flex; align-items: center; gap: 0.4rem; border: 1px solid rgba(0,229,160,0.15); color: var(--muted); padding: 0.4rem 1rem; border-radius: 20px; font-size: 0.65rem; letter-spacing: 0.08em; text-transform: uppercase; }
+  .avail-pill.active { background: rgba(0,229,160,0.08); border-color: rgba(0,229,160,0.3); color: var(--accent); }
+  .avail-pill .dot { width: 5px; height: 5px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+
   footer { padding: 2rem 3rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; font-size: 0.7rem; color: var(--muted); }
   .footer-logo { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--accent); font-size: 0.9rem; }
 
@@ -166,7 +172,7 @@
 <section class="hero" id="home">
   <div class="hero-grid-bg"></div>
   <div class="hero-left">
-    <div class="hero-tag">Available for Remote Roles</div>
+    <div class="hero-tag">Available for FullTime Roles</div>
     <h1 class="hero-name">Amit<br><span>Kumar</span></h1>
     <p class="hero-role">Senior Backend Engineer</p>
     <p class="hero-desc">
@@ -183,11 +189,11 @@
       </div>
       <div class="stat-item">
         <div class="stat-num">25L+</div>
-        <div class="stat-label">Users/Month</div>
+        <div class="stat-label">Leads/Month</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">99.9%</div>
-        <div class="stat-label">Uptime Achieved</div>
+        <div class="stat-num">10%</div>
+        <div class="stat-label">Conversion Lift</div>
       </div>
     </div>
   </div>
@@ -207,8 +213,8 @@
         <div class="t-output">&nbsp;&nbsp;<span class="t-key">"role"</span>: <span class="t-val">"Senior Backend Engineer"</span>,</div>
         <div class="t-output">&nbsp;&nbsp;<span class="t-key">"stack"</span>: [<span class="t-val">"Node.js"</span>, <span class="t-val">"Microservices"</span>, <span class="t-val">"Kafka"</span>, <span class="t-val">"AWS"</span>],</div>
         <div class="t-output">&nbsp;&nbsp;<span class="t-key">"domain"</span>: <span class="t-green">"Banking &amp; Fintech"</span>,</div>
-        <div class="t-output">&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-val">"Mumbai, India"</span>,</div>
-        <div class="t-output">&nbsp;&nbsp;<span class="t-key">"openTo"</span>: <span class="t-green">"Remote US Roles"</span>,</div>
+        <div class="t-output">&nbsp;&nbsp;<span class="t-key">"location"</span>: <span class="t-val">"Bengaluru, India"</span>,</div>
+        <div class="t-output">&nbsp;&nbsp;<span class="t-key">"openTo"</span>: <span class="t-green">"Remote / Hybrid / On-site"</span>,</div>
         <div class="t-output">&nbsp;&nbsp;<span class="t-key">"expertise"</span>: [</div>
         <div class="t-output">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-val">"Event-Driven Architecture"</span>,</div>
         <div class="t-output">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-val">"High-Throughput Systems"</span>,</div>
@@ -223,6 +229,7 @@
   </div>
 </section>
 
+<!-- SKILLS SECTION — UNCHANGED -->
 <section class="skills-section" id="skills">
   <div class="section-label">Technical Arsenal</div>
   <h2 class="section-title">Skills &amp;<br>Technologies</h2>
@@ -301,6 +308,7 @@
   </div>
 </section>
 
+<!-- CHANGE 2: Updated experience bullets -->
 <section id="experience" style="padding:6rem 3rem;">
   <div class="section-label">Work History</div>
   <h2 class="section-title">Professional<br>Experience</h2>
@@ -309,16 +317,20 @@
     <div class="timeline-item fade-in">
       <div class="timeline-date">Oct 2023 — Present</div>
       <div class="timeline-company">Software Workshop Technologies</div>
-      <div class="timeline-role">Senior Software Engineer · Mumbai, India</div>
+      <div class="timeline-role">Senior Software Engineer · Kotak811, Kotak Mahindra Bank</div>
       <ul class="timeline-points">
-        <li>Architected a resilient, high-volume payment processing system achieving a <strong style="color:var(--text)">99.9% transaction success rate</strong> with reduced latency.</li>
-        <li>Engineered a high-availability account opening microservice onboarding <strong style="color:var(--text)">25 lakh+ new users per month</strong>.</li>
-        <li>Developed and optimized a critical KYC verification service ensuring compliance and security for all new accounts.</li>
-        <li>Mentored junior developers and led code reviews, enforcing enterprise-level microservice design principles.</li>
+        <li>Owned end-to-end backend delivery for Kotak811's digital onboarding platform processing <strong style="color:var(--text)">25L+ monthly leads</strong> — from requirement analysis and API contracts through implementation, UAT, production monitoring, RCA, and feature-flag-based releases.</li>
+        <li>Improved account activation reliability by building a <strong style="color:var(--text)">RabbitMQ-based asynchronous propagation framework</strong> with persisted per-API execution state, enabling idempotent retries that skipped already-successful integrations and retried only failed ones within a configurable retry window.</li>
+        <li>Increased overall account conversion by <strong style="color:var(--accent)">10%</strong> by implementing a configurable journey recovery engine that resumed users from their last completed onboarding stage within a 3-day window — enforcing re-authentication, fresh location capture, and payment validation before resumption.</li>
+        <li>Improved payment reliability by implementing a <strong style="color:var(--text)">dual-channel transaction status system</strong> — prioritising SQS consumer events with idempotency handling over direct API polling — with configurable timeout, automatic failed-transaction handling, and old-transaction refund on delayed SQS success.</li>
+        <li>Reduced production troubleshooting time by building a <strong style="color:var(--text)">configurable API observability framework</strong> capturing request, response, error and execution status for all external integrations, with per-call or override entry modes configurable per API.</li>
+        <li>Automated payment refunds by implementing a reusable <strong style="color:var(--text)">Mongoose middleware</strong> that evaluated journey drop conditions before DB persistence and triggered immediate refunds for eligible drop codes — eliminating duplicate refund logic across services.</li>
+        <li>Reduced MongoDB lead document size and storage costs by migrating inline <strong style="color:var(--text)">Base64-encoded KYC documents</strong> (selfie, PAN, signature — up to 5MB each) to S3-referenced URLs, eliminating BSON document limit risks and improving lead query performance — with full downgrade compatibility via feature flag.</li>
       </ul>
       <div class="timeline-tech">
-        <span class="tech-pill">Node.js</span><span class="tech-pill">Kafka</span><span class="tech-pill">RabbitMQ</span>
-        <span class="tech-pill">PostgreSQL</span><span class="tech-pill">Redis</span><span class="tech-pill">AWS</span>
+        <span class="tech-pill">Node.js</span><span class="tech-pill">RabbitMQ</span><span class="tech-pill">Kafka</span>
+        <span class="tech-pill">AWS SQS</span><span class="tech-pill">MongoDB</span><span class="tech-pill">Redis</span>
+        <span class="tech-pill">Mongoose</span><span class="tech-pill">AWS S3</span><span class="tech-pill">Feature Flags</span>
       </div>
     </div>
 
@@ -327,12 +339,14 @@
       <div class="timeline-company">Deqode</div>
       <div class="timeline-role">Solution Engineer · Pune, India</div>
       <ul class="timeline-points">
-        <li>Developed and deployed highly scalable serverless collector services using Node.js and AWS Lambda.</li>
-        <li>Containerized applications with Docker, streamlining the development pipeline and ensuring environment consistency across teams.</li>
+        <li>Designed and developed serverless backend applications using <strong style="color:var(--text)">Node.js, AWS Lambda, API Gateway, and DynamoDB</strong>, delivering scalable REST APIs for enterprise solutions.</li>
+        <li>Built and deployed containerized applications on AWS using <strong style="color:var(--text)">Docker, EC2, Nginx reverse proxy, and PM2</strong> to deliver production-ready environments with Security Groups and Elastic IPs configured.</li>
+        <li>Designed microservice-based backend solutions integrating <strong style="color:var(--text)">MongoDB, PostgreSQL, Redis, and AWS services</strong> to deliver scalable enterprise applications.</li>
       </ul>
       <div class="timeline-tech">
         <span class="tech-pill">Node.js</span><span class="tech-pill">AWS Lambda</span>
-        <span class="tech-pill">Docker</span><span class="tech-pill">Serverless</span>
+        <span class="tech-pill">API Gateway</span><span class="tech-pill">DynamoDB</span>
+        <span class="tech-pill">Docker</span><span class="tech-pill">Nginx</span><span class="tech-pill">PM2</span>
       </div>
     </div>
 
@@ -341,19 +355,23 @@
       <div class="timeline-company">Code Brew Labs</div>
       <div class="timeline-role">Software Engineer · Chandigarh, India</div>
       <ul class="timeline-points">
-        <li>Designed and built large-scale, high-availability web applications and RESTful APIs using Node.js, Express, and MongoDB.</li>
-        <li>Integrated and validated third-party APIs, ensuring seamless functionality across services.</li>
+        <li>Engineered a secure <strong style="color:var(--text)">JWT authentication mechanism</strong> with short-lived access tokens, refresh token rotation, and reuse detection to revoke compromised sessions.</li>
+        <li>Developed <strong style="color:var(--text)">Role-Based Access Control (RBAC)</strong> modules supporting fine-grained authorization across multi-role applications.</li>
+        <li>Built <strong style="color:var(--text)">real-time chat</strong> functionality using Socket.IO, enabling low-latency bidirectional communication.</li>
+        <li>Integrated multiple <strong style="color:var(--text)">payment gateways and third-party APIs</strong> for secure online transactions across e-commerce platforms.</li>
         <li>Awarded <strong style="color:var(--accent3)">Best Performer in Node.js</strong> (March 2021) for outstanding technical contributions.</li>
       </ul>
       <div class="timeline-tech">
         <span class="tech-pill">Node.js</span><span class="tech-pill">Express</span>
-        <span class="tech-pill">MongoDB</span><span class="tech-pill">REST APIs</span>
+        <span class="tech-pill">MongoDB</span><span class="tech-pill">Socket.IO</span>
+        <span class="tech-pill">JWT</span><span class="tech-pill">RBAC</span>
       </div>
     </div>
 
   </div>
 </section>
 
+<!-- PROJECTS SECTION — UNCHANGED -->
 <section class="projects-section" id="projects">
   <div class="section-label">Featured Work</div>
   <h2 class="section-title">Key<br>Projects</h2>
@@ -431,10 +449,11 @@
   </div>
 </section>
 
+<!-- CHANGE 3 & 4: Updated contact section with availability pills and Bengaluru location -->
 <section class="contact-section" id="contact">
   <div class="section-label" style="justify-content:center">Get In Touch</div>
   <h2 class="section-title" style="margin-bottom:1rem">Let's Build<br>Something Great</h2>
-  <p class="contact-tagline">Open to senior remote backend engineering roles in the US market</p>
+  <p class="contact-tagline">Open to backend engineering roles in India and remote opportunities worldwide</p>
   <div class="contact-links">
     <a href="mailto:ammyroy119@gmail.com" class="contact-link">
       <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
@@ -453,16 +472,27 @@
       +91 6200318620
     </a>
   </div>
-  <div class="contact-avail">
-    <span class="avail-dot"></span>
-    Available for Remote US Roles — Mumbai, India (IST)
+
+  <!-- Availability pills -->
+  <div class="avail-pills">
+    <div class="avail-pill active">
+      <span class="dot"></span>
+      India — Remote / Hybrid / On-site
+    </div>
+    <div class="avail-pill active">
+      <span class="dot"></span>
+      Bengaluru · Mumbai · Pune · Hyderabad · Chennai · Gurugram · Noida
+    </div>
+    <div class="avail-pill">
+      US / UK / EU — Remote Only
+    </div>
   </div>
 </section>
 
 <footer>
   <div class="footer-logo">AK.dev</div>
   <div>Amit Kumar · Senior Backend Engineer · Node.js · Microservices · GenAI</div>
-  <div>Mumbai, India · Open to Remote</div>
+  <div>Bengaluru, India · Open to Remote</div>
 </footer>
 
 <script>
